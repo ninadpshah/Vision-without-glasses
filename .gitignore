@@ -1,0 +1,35 @@
+# Datasets and generated blur variants
+data/
+dataset/
+*.zip
+*.jpg
+*.jpeg
+*.png
+
+# Model artifacts
+*.h5
+*.keras
+*.pb
+saved_model/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment
+.env
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
