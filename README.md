@@ -1,7 +1,29 @@
 # Vision Without Glasses
 
-Do CNNs still recognise what they are looking at once the image goes blurry?
+**Investigating CNN Robustness to Image Blur for Binary Classification**
 
-Undergrad research project. Transfer learning on Dogs vs. Cats with InceptionV3,
-DenseNet121 and ResNet50V2, trained and tested across Gaussian and cylindrical
-blur at several sigma levels.
+[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?logo=python&logoColor=white)](https://python.org)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-FF6F00?logo=tensorflow&logoColor=white)](https://tensorflow.org)
+[![Keras](https://img.shields.io/badge/Keras-Deep%20Learning-D00000?logo=keras&logoColor=white)](https://keras.io)
+[![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?logo=opencv&logoColor=white)](https://opencv.org)
+[![Colab](https://img.shields.io/badge/Google%20Colab-Ready-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com)
+
+---
+
+## Overview
+
+This project asks whether convolutional networks can still classify images once visual clarity is lost -- the situation faced by someone who has misplaced their glasses, or by a camera that cannot hold focus. If a model trained on blurred images generalises to clean ones (or the reverse), blur is a nuisance the network can see past rather than a hard limit on what it can learn.
+
+Three pretrained CNN architectures were benchmarked with transfer learning on the Dogs vs. Cats dataset, trained and cross-evaluated across multiple blur conditions (Gaussian and cylindrical/box blur at varying intensities).
+
+## Key Results
+
+| Model | Training Data | Test Data | Accuracy |
+|-------|--------------|-----------|----------|
+| **DenseNet121** | Normal (clear) | Normal (clear) | **98.5%** |
+| InceptionV3 | Cylindrical blur (sigma=2) | Normal (clear) | see paper |
+| ResNet50V2 | Cylindrical blur (sigma=4) | Normal (clear) | see paper |
+
+DenseNet121 reaches **98.5% binary accuracy** on the clean test set with a frozen ImageNet backbone and a single trainable dense layer, which sets the ceiling the blur-trained runs are measured against.
+
+> **Reproducibility note:** only `densenet121.ipynb` ships with its cell outputs intact, so 98.5% is the one figure readable directly from this repo. The InceptionV3 and ResNet50V2 notebooks were re-run in Colab sessions whose outputs were not saved; their per-condition results are tabulated in the accompanying paper. Re-running each notebook end to end regenerates them.
