@@ -27,3 +27,59 @@ Three pretrained CNN architectures were benchmarked with transfer learning on th
 DenseNet121 reaches **98.5% binary accuracy** on the clean test set with a frozen ImageNet backbone and a single trainable dense layer, which sets the ceiling the blur-trained runs are measured against.
 
 > **Reproducibility note:** only `densenet121.ipynb` ships with its cell outputs intact, so 98.5% is the one figure readable directly from this repo. The InceptionV3 and ResNet50V2 notebooks were re-run in Colab sessions whose outputs were not saved; their per-condition results are tabulated in the accompanying paper. Re-running each notebook end to end regenerates them.
+
+## Architecture
+
+```
+                    ┌─────────────────────────────┐
+                    │       Input Image            │
+                    │       (224 x 224 x 3)        │
+                    └──────────────┬──────────────┘
+                                   │
+                    ┌──────────────▼──────────────┐
+                    │   Blur Preprocessing         │
+                    │   (Gaussian / Cylindrical)   │
+                    │   Multiple sigma levels      │
+                    └──────────────┬──────────────┘
+                                   │
+              ┌────────────────────┼────────────────────┐
+              │                    │                     │
+    ┌─────────▼────────┐ ┌────────▼─────────┐ ┌────────▼────────┐
+    │   InceptionV3    │ │   DenseNet121    │ │   ResNet50V2    │
+    │   (ImageNet)     │ │   (ImageNet)     │ │   (ImageNet)    │
+    │   Frozen weights │ │   Frozen weights │ │   Frozen weights│
+    └─────────┬────────┘ └────────┬─────────┘ └────────┬────────┘
+              │                    │                     │
+              └────────────────────┼────────────────────┘
+                                   │
+                    ┌──────────────▼──────────────┐
+                    │   Global Average Pooling     │
+                    └──────────────┬──────────────┘
+                                   │
+                    ┌──────────────▼──────────────┐
+                    │   Dense(1) + Sigmoid         │
+                    │   Binary: Cat (0) / Dog (1)  │
+                    └─────────────────────────────┘
+```
+
+## Methodology
+
+### Dataset
+- **Source:** Dogs vs. Cats (5,000 images per class)
+- **Split:** 2,500 train / 2,500 test per class
+- **Preprocessing:** Resized to 224x224, model-specific normalization applied
+
+### Blur Generation
+Two blur types were applied at multiple intensity levels to create degraded versions of the dataset:
+
+| Blur Type | Kernel Formula | Sigma Values |
+|-----------|---------------|--------------|
+| **Gaussian** | `(sigma*6+1, sigma*6+1)` | 5, 7, 8, 10 |
+| **Cylindrical (Box)** | `(sigma*4+1, sigma*4+1)` | 1, 2, 3, 4 |
+
+### Transfer Learning Strategy
+All models use **feature extraction** transfer learning:
+1. Load pretrained ImageNet weights (frozen base)
+2. Append Global Average Pooling + Dense(1) with sigmoid activation
+3. Train only the classification head (~1,025 trainable parameters)
+4. Optimizer: Adam | Loss: Binary Cross-Entropy
