@@ -83,3 +83,39 @@ All models use **feature extraction** transfer learning:
 2. Append Global Average Pooling + Dense(1) with sigmoid activation
 3. Train only the classification head (~1,025 trainable parameters)
 4. Optimizer: Adam | Loss: Binary Cross-Entropy
+
+## Project Structure
+
+```
+Vision-without-glasses/
+├── README.md                          # Project documentation
+├── requirements.txt                   # Python dependencies
+├── blurdataset.ipynb                  # Blur preprocessing pipeline
+├── Inception_v3.ipynb                 # InceptionV3 training & evaluation
+├── densenet121.ipynb                  # DenseNet121 training & evaluation
+├── resnet.ipynb                       # ResNet50V2 training & evaluation
+└── Vision with Lost Glasses [...].pdf # Academic research paper
+```
+
+## Notebooks
+
+| Notebook | Description |
+|----------|-------------|
+| [`blurdataset.ipynb`](blurdataset.ipynb) | Image blur pipeline -- generates Gaussian and cylindrical blur variants of the dataset at multiple sigma levels using OpenCV |
+| [`Inception_v3.ipynb`](Inception_v3.ipynb) | Transfer learning with InceptionV3 -- trains on blurred data and evaluates on clean test images |
+| [`densenet121.ipynb`](densenet121.ipynb) | Transfer learning with DenseNet121 -- achieves 98.5% accuracy on the standard classification task |
+| [`resnet.ipynb`](resnet.ipynb) | Transfer learning with ResNet50V2 -- trained on heavily blurred images (cylindrical sigma=4) |
+
+## Getting Started
+
+### Prerequisites
+```bash
+pip install -r requirements.txt
+```
+
+### Running the Notebooks
+1. Open any notebook in [Google Colab](https://colab.research.google.com) or Jupyter
+2. Run `blurdataset.ipynb` first to generate the blurred dataset variants
+3. Run any model notebook to train and evaluate
+
+> **Note:** The original experiments used Google Colab with GPU runtime and data stored on Google Drive. Paths in the notebooks reference the original Drive structure.
