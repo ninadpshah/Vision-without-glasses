@@ -119,3 +119,20 @@ pip install -r requirements.txt
 3. Run any model notebook to train and evaluate
 
 > **Note:** The original experiments used Google Colab with GPU runtime and data stored on Google Drive. Paths in the notebooks reference the original Drive structure.
+
+## Skills & Technologies
+
+- **Deep Learning:** Transfer learning, CNN architecture comparison, feature extraction
+- **Frameworks:** TensorFlow 2.x, Keras, PyTorch (data utilities)
+- **Computer Vision:** OpenCV image processing, blur kernel design, image degradation analysis
+- **Models:** InceptionV3, DenseNet121, ResNet50V2 (all pretrained on ImageNet)
+- **Data Engineering:** Custom dataset generation pipeline, multi-variant blur preprocessing
+- **Research:** Academic paper writing, experimental design, quantitative evaluation
+- **Tools:** Google Colab (GPU), NumPy, Pandas, Matplotlib
+
+## Academic Paper
+
+The full research findings are documented in the accompanying academic paper:
+**"Vision with Lost Glasses"** (Spring 2022)
+
+The paper covers the complete experimental methodology, quantitative results across all blur conditions, analysis of model degradation patterns, and conclusions about CNN robustness to image quality loss.
