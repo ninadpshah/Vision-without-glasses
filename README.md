@@ -136,3 +136,7 @@ The full research findings are documented in the accompanying academic paper:
 **"Vision with Lost Glasses"** (Spring 2022)
 
 The paper covers the complete experimental methodology, quantitative results across all blur conditions, analysis of model degradation patterns, and conclusions about CNN robustness to image quality loss.
+
+## License
+
+MIT -- see [LICENSE](LICENSE). Developed as an undergraduate research project; feel free to reference it for educational purposes.
